@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Редактор фото</title>
+<title>Trim</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%230d1933'/%3E%3Cstop offset='1' stop-color='%23070f20'/%3E%3C/linearGradient%3E%3CradialGradient id='glow' cx='50%25' cy='50%25' r='50%25'%3E%3Cstop offset='0' stop-color='%2356d2ff' stop-opacity='0.45'/%3E%3Cstop offset='1' stop-color='%2356d2ff' stop-opacity='0'/%3E%3C/radialGradient%3E%3ClinearGradient id='cyan' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%23336fa3'/%3E%3Cstop offset='1' stop-color='%2378e6ff'/%3E%3C/linearGradient%3E%3ClinearGradient id='m1' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23365f94'/%3E%3Cstop offset='1' stop-color='%2316284d'/%3E%3C/linearGradient%3E%3ClinearGradient id='m2' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235ab3db'/%3E%3Cstop offset='1' stop-color='%231a325c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='url(%23bg)'/%3E%3Cg transform='translate(50 50) scale(1.32) translate(-50 -51)'%3E%3Ccircle cx='50' cy='39.5' r='16' fill='url(%23glow)'/%3E%3Cpolygon points='19,66 39,45 59,66' fill='url(%23m1)'/%3E%3Cpolygon points='39,45 39,50 36,53 39,56 35,66 59,66' fill='%230c1830' fill-opacity='0.72'/%3E%3Cpolyline points='19,66 39,45 59,66' fill='none' stroke='%2363a6d6' stroke-width='2' stroke-linejoin='round'/%3E%3Cpolygon points='36,66 59,40 81,66' fill='url(%23m2)' fill-opacity='0.88'/%3E%3Cpolygon points='59,40 57,49 60,52 55,57 59,66 81,66' fill='%230b162d' fill-opacity='0.76'/%3E%3Cpolyline points='36,66 59,40 81,66' fill='none' stroke='url(%23cyan)' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M30 62 C47 62, 62 52, 69 39 C64 55, 49 65, 30 62 Z' fill='url(%23cyan)'/%3E%3Ccircle cx='50' cy='39.5' r='5.6' fill='none' stroke='%2369d8ff' stroke-width='2.2'/%3E%3Cline x1='50' y1='39.5' x2='56.2' y2='33.3' stroke='%2388eeff' stroke-width='2.2' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E">
 <style>
   :root {
     --bg: #18181b;
@@ -45,6 +46,28 @@
     flex-wrap: wrap;
     z-index: 20;
     min-height: 54px;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding-right: 2px;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    color: var(--text);
+    flex-shrink: 0;
+  }
+
+  .brand-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    display: block;
+    object-fit: cover;
+    flex-shrink: 0;
+    box-shadow: 0 0 0 1px rgba(255,255,255,0.12);
   }
 
   .group {
@@ -488,6 +511,49 @@
 <body>
 
 <div class="toolbar" id="toolbar">
+  <div class="brand" title="Trim">
+    <svg class="brand-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true">
+      <defs>
+        <linearGradient id="trim-bg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#0d1933"/>
+          <stop offset="1" stop-color="#070f20"/>
+        </linearGradient>
+        <radialGradient id="trim-glow" cx="50%" cy="50%" r="50%">
+          <stop offset="0" stop-color="#56d2ff" stop-opacity="0.45"/>
+          <stop offset="1" stop-color="#56d2ff" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="trim-cyan" x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0" stop-color="#336fa3"/>
+          <stop offset="1" stop-color="#78e6ff"/>
+        </linearGradient>
+        <linearGradient id="trim-m1" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#365f94"/>
+          <stop offset="1" stop-color="#16284d"/>
+        </linearGradient>
+        <linearGradient id="trim-m2" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#5ab3db"/>
+          <stop offset="1" stop-color="#1a325c"/>
+        </linearGradient>
+      </defs>
+      <rect width="100" height="100" fill="url(#trim-bg)"/>
+      <g transform="translate(50 50) scale(1.32) translate(-50 -51)">
+        <circle cx="50" cy="39.5" r="16" fill="url(#trim-glow)"/>
+        <polygon points="19,66 39,45 59,66" fill="url(#trim-m1)"/>
+        <polygon points="39,45 39,50 36,53 39,56 35,66 59,66" fill="#0c1830" fill-opacity="0.72"/>
+        <polyline points="19,66 39,45 59,66" fill="none" stroke="#63a6d6" stroke-width="2" stroke-linejoin="round"/>
+        <polygon points="36,66 59,40 81,66" fill="url(#trim-m2)" fill-opacity="0.88"/>
+        <polygon points="59,40 57,49 60,52 55,57 59,66 81,66" fill="#0b162d" fill-opacity="0.76"/>
+        <polyline points="36,66 59,40 81,66" fill="none" stroke="url(#trim-cyan)" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M30 62 C47 62, 62 52, 69 39 C64 55, 49 65, 30 62 Z" fill="url(#trim-cyan)"/>
+        <circle cx="50" cy="39.5" r="5.6" fill="none" stroke="#69d8ff" stroke-width="2.2"/>
+        <line x1="50" y1="39.5" x2="56.2" y2="33.3" stroke="#88eeff" stroke-width="2.2" stroke-linecap="round"/>
+      </g>
+    </svg>
+    <span>Trim</span>
+  </div>
+
+  <div class="sep"></div>
+
   <div class="group">
     <button id="btnPencil" class="tool active" title="Олівець">✏️ Олівець</button>
     <button id="btnText" class="tool" title="Текст (клік — писати/редагувати, затиснути — перемістити)">🔤 Текст</button>
